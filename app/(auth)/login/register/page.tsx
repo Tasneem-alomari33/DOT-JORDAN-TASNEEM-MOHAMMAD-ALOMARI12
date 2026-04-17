@@ -1,13 +1,21 @@
-export default function Register() {
+"use client";
+
+import { useDispatch, useSelector } from "react-redux";
+import { increment } from "../../../store/counterSlice";
+
+export default function Login() {
+  const dispatch = useDispatch();
+  const count = useSelector((state) => state.counter.value);
+
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Register Page</h1>
+    <div>
+      <h1>Login Page</h1>
 
-      <input placeholder="Name" /><br /><br />
-      <input placeholder="Email" /><br /><br />
-      <input placeholder="Password" type="password" /><br /><br />
+      <h2>Counter: {count}</h2>
 
-      <button>Create Account</button>
+      <button onClick={() => dispatch(increment())}>
+        Increase
+      </button>
     </div>
   );
 }
